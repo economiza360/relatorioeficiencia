@@ -1,4 +1,4 @@
-	<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -372,7 +372,7 @@
         <!-- Conteúdo -->
         <div class="p-6 overflow-y-auto flex-1" id="conteudo-etapas">
 
-            <!-- ETAPA 0: Dados da empresa -->
+            <!-- ETAPA 0: Dados -->
             <div class="etapa fade-in" data-etapa="0">
                 <h3 class="text-white font-bold text-lg mb-1">Vamos começar</h3>
                 <p class="text-textGray text-sm mb-6">Informações básicas sobre você e sua empresa.</p>
@@ -384,6 +384,14 @@
                     <div>
                         <label class="text-textGray text-sm mb-1 block">Nome da empresa</label>
                         <input type="text" id="campo-empresa" placeholder="Ex: Silva Comércio LTDA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">E-mail</label>
+                        <input type="email" id="campo-email" placeholder="Ex: joao@empresa.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">Telefone / WhatsApp</label>
+                        <input type="tel" id="campo-telefone" placeholder="Ex: (11) 99999-9999" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none">
                     </div>
                     <div>
                         <label class="text-textGray text-sm mb-1 block">Faturamento mensal</label>
@@ -429,7 +437,7 @@
             <div class="etapa modal-hidden" data-etapa="1">
                 <h3 class="text-white font-bold text-lg mb-1">🏥 Plano de Saúde</h3>
                 <p class="text-textGray text-sm mb-6">Qual a operadora atual?</p>
-                <div class="grid grid-cols-2 gap-3" id="grupo-operadora">
+                <div class="grid grid-cols-2 gap-3">
                     <button data-valor="bradesco" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Bradesco</button>
                     <button data-valor="sulamerica" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">SulAmérica</button>
                     <button data-valor="amil" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Amil</button>
@@ -503,7 +511,7 @@
                 </div>
             </div>
 
-            <!-- ETAPA 7: Regime tributário -->
+            <!-- ETAPA 7: Regime -->
             <div class="etapa modal-hidden" data-etapa="7">
                 <h3 class="text-white font-bold text-lg mb-1">📋 Tributário</h3>
                 <p class="text-textGray text-sm mb-6">Regime tributário da empresa?</p>
@@ -515,7 +523,7 @@
                 </div>
             </div>
 
-            <!-- ETAPA 8: Revisão tributária -->
+            <!-- ETAPA 8: Revisão -->
             <div class="etapa modal-hidden" data-etapa="8">
                 <h3 class="text-white font-bold text-lg mb-1">📋 Tributário</h3>
                 <p class="text-textGray text-sm mb-6">Já fez revisão tributária nos últimos 2 anos?</p>
@@ -540,7 +548,7 @@
 
         </div>
 
-        <!-- Botões Navegação -->
+        <!-- Botões -->
         <div class="p-6 border-t border-white/10 flex justify-between">
             <button id="btn-voltar" class="modal-hidden px-6 py-3 border border-white/10 rounded-xl text-white hover:bg-white/5 transition-all">← Voltar</button>
             <button id="btn-avancar" class="ml-auto px-8 py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all">Próximo →</button>
@@ -548,88 +556,176 @@
 
     </div>
 </div>
+
+<!-- ==================== TELA DE PAGAMENTO ==================== -->
+<div id="tela-pagamento" class="modal-hidden fixed inset-0 z-[150] flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
+    <div class="relative bg-[#111] border border-white/10 rounded-2xl w-full max-w-md mx-4 max-h-[90vh] overflow-y-auto">
+
+        <div class="p-6 border-b border-white/10 text-center">
+            <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                <span class="text-primary text-2xl">🔒</span>
+            </div>
+            <h2 class="text-white font-bold text-xl">Seu relatório está pronto!</h2>
+            <p class="text-textGray text-sm mt-2">Para liberar o acesso completo, finalize o pagamento.</p>
+        </div>
+
+        <!-- Preview bloqueado -->
+        <div class="p-6">
+            <div class="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-textGray text-sm">Economia estimada:</span>
+                    <span class="text-primary font-black text-lg" id="preview-economia">R$ ---</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-textGray text-sm">Potencial anual:</span>
+                    <span class="text-white font-bold" id="preview-anual">R$ ---</span>
+                </div>
+                <div class="mt-3 pt-3 border-t border-white/10">
+                    <p class="text-textGray text-xs text-center">🔒 Detalhamento por área, recomendações e plano de ação liberados após o pagamento</p>
+                </div>
+            </div>
+
+            <!-- Valor -->
+            <div class="text-center mb-6">
+                <p class="text-textGray text-sm">Investimento único</p>
+                <p class="text-white text-4xl font-black">R$ 19,99</p>
+                <p class="text-green-400 text-xs mt-1">✓ Garantia: se não encontrarmos economia, devolvemos o valor</p>
+            </div>
+
+            <!-- Abas de pagamento -->
+            <div class="flex gap-2 mb-4">
+                <button onclick="mostrarPix()" id="aba-pix" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-primary text-white">PIX</button>
+                <button onclick="mostrarCartao()" id="aba-cartao" class="flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/5 text-textGray border border-white/10">Cartão</button>
+            </div>
+
+            <!-- Conteúdo PIX -->
+            <div id="conteudo-pix" class="space-y-4">
+                <div class="bg-white rounded-xl p-6 text-center">
+                    <div class="w-40 h-40 bg-gray-200 rounded-lg mx-auto mb-3 flex items-center justify-center">
+                        <div class="text-center">
+                            <p class="text-gray-500 text-xs font-bold">QR CODE PIX</p>
+                            <div class="mt-2 grid grid-cols-5 gap-0.5 w-24 mx-auto">
+                                <div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div>
+                                <div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div>
+                                <div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div>
+                                <div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div>
+                                <div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div><div class="w-4 h-4 bg-gray-300"></div><div class="w-4 h-4 bg-gray-800 rounded-sm"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 text-xs font-mono bg-gray-100 rounded-lg p-2 break-all select-all">00020126580014br.gov.bcb.pix0136SEU-CHAVE-PIX-AQUI5204000053039865802BR</p>
+                </div>
+                <button onclick="copiarPix()" class="w-full py-3 bg-white/5 border border-white/10 rounded-xl text-white font-bold text-sm hover:bg-white/10 transition-all">
+                    📋 Copiar código PIX
+                </button>
+                <button onclick="confirmarPagamento()" class="w-full py-4 bg-green-600 hover:bg-green-700 rounded-xl text-white font-black text-base transition-all">
+                    ✅ Já fiz o PIX — Liberar meu relatório
+                </button>
+            </div>
+
+            <!-- Conteúdo Cartão -->
+            <div id="conteudo-cartao" class="modal-hidden space-y-4">
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-textGray text-xs mb-1 block">Número do cartão</label>
+                        <input type="text" id="cartao-numero" placeholder="0000 0000 0000 0000" maxlength="19" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none text-sm">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-textGray text-xs mb-1 block">Validade</label>
+                            <input type="text" id="cartao-validade" placeholder="MM/AA" maxlength="5" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="text-textGray text-xs mb-1 block">CVV</label>
+                            <input type="text" id="cartao-cvv" placeholder="123" maxlength="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-textGray text-xs mb-1 block">Nome no cartão</label>
+                        <input type="text" id="cartao-nome" placeholder="JOÃO M SILVA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none text-sm uppercase">
+                    </div>
+                </div>
+                <button onclick="pagarCartao()" class="w-full py-4 bg-primary hover:bg-primary/90 rounded-xl text-white font-black text-base transition-all">
+                    💳 Pagar R$ 19,99
+                </button>
+            </div>
+
+            <p class="text-textGray text-xs text-center mt-4">🔒 Pagamento seguro · Dados criptografados</p>
+        </div>
+
+    </div>
+</div>
 <!-- ==================== JAVASCRIPT ==================== -->
 <script>
-    let etapaAtual = 0;
-    const totalEtapas = 10;
-    const respostas = {};
+    var etapaAtual = 0;
+    var totalEtapas = 10;
+    var respostas = {};
+    var economiaDados = null;
 
+    /* ========== MODAL ========== */
     function abrirModal() {
         document.getElementById('modal-questionario').classList.remove('modal-hidden');
         document.body.style.overflow = 'hidden';
         mostrarEtapa(0);
     }
-
     function fecharModal() {
         document.getElementById('modal-questionario').classList.add('modal-hidden');
         document.body.style.overflow = '';
     }
 
+    /* ========== ETAPAS ========== */
     function mostrarEtapa(num) {
         etapaAtual = num;
         var etapas = document.querySelectorAll('.etapa');
-        for (var i = 0; i < etapas.length; i++) {
-            etapas[i].classList.add('modal-hidden');
-        }
+        for (var i = 0; i < etapas.length; i++) { etapas[i].classList.add('modal-hidden'); }
         var atual = document.querySelector('[data-etapa="' + num + '"]');
-        if (atual) {
-            atual.classList.remove('modal-hidden');
-            atual.classList.add('fade-in');
-        }
+        if (atual) { atual.classList.remove('modal-hidden'); atual.classList.add('fade-in'); }
         document.getElementById('etapa-num').textContent = num + 1;
         document.getElementById('barra-progresso').style.width = ((num + 1) / totalEtapas * 100) + '%';
-
-        if (num === 0) {
-            document.getElementById('btn-voltar').classList.add('modal-hidden');
-        } else {
-            document.getElementById('btn-voltar').classList.remove('modal-hidden');
-        }
-
-        if (num === totalEtapas - 1) {
-            document.getElementById('btn-avancar').textContent = 'Gerar Relatório';
-        } else {
-            document.getElementById('btn-avancar').textContent = 'Próximo \u2192';
-        }
+        if (num === 0) { document.getElementById('btn-voltar').classList.add('modal-hidden'); }
+        else { document.getElementById('btn-voltar').classList.remove('modal-hidden'); }
+        if (num === totalEtapas - 1) { document.getElementById('btn-avancar').textContent = 'Finalizar Diagnóstico'; }
+        else { document.getElementById('btn-avancar').textContent = 'Próximo \u2192'; }
     }
 
+    /* ========== SELEÇÃO BOTÕES ========== */
     document.addEventListener('click', function(e) {
         if (e.target.classList.contains('btn-opcao')) {
             var botoes = e.target.parentElement.querySelectorAll('.btn-opcao');
-            for (var i = 0; i < botoes.length; i++) {
-                botoes[i].classList.remove('selecionado');
-            }
+            for (var i = 0; i < botoes.length; i++) { botoes[i].classList.remove('selecionado'); }
             e.target.classList.add('selecionado');
         }
     });
 
+    /* ========== NAVEGAÇÃO ========== */
     document.getElementById('btn-voltar').addEventListener('click', function() {
-        if (etapaAtual > 0) {
-            mostrarEtapa(etapaAtual - 1);
-        }
+        if (etapaAtual > 0) mostrarEtapa(etapaAtual - 1);
     });
-
     document.getElementById('btn-avancar').addEventListener('click', function() {
         if (!salvarEtapa()) return;
-        if (etapaAtual < totalEtapas - 1) {
-            mostrarEtapa(etapaAtual + 1);
-        } else {
-            gerarRelatorio();
-        }
+        if (etapaAtual < totalEtapas - 1) { mostrarEtapa(etapaAtual + 1); }
+        else { mostrarTelaPagamento(); }
     });
 
+    /* ========== SALVAR ETAPA ========== */
     function salvarEtapa() {
         if (etapaAtual === 0) {
             var nome = document.getElementById('campo-nome').value.trim();
             var empresa = document.getElementById('campo-empresa').value.trim();
+            var email = document.getElementById('campo-email').value.trim();
+            var telefone = document.getElementById('campo-telefone').value.trim();
             var fat = document.getElementById('campo-faturamento').value;
             var seg = document.getElementById('campo-segmento').value;
             var func = document.getElementById('campo-funcionarios').value;
-            if (!nome || !empresa || !fat || !seg || !func) {
+            if (!nome || !empresa || !email || !telefone || !fat || !seg || !func) {
                 alert('Preencha todos os campos para continuar.');
                 return false;
             }
             respostas.nome = nome;
             respostas.empresa = empresa;
+            respostas.email = email;
+            respostas.telefone = telefone;
             respostas.faturamento = fat;
             respostas.segmento = seg;
             respostas.funcionarios = func;
@@ -637,109 +733,231 @@
         }
         var etapaEl = document.querySelector('[data-etapa="' + etapaAtual + '"]');
         var selecionado = etapaEl.querySelector('.btn-opcao.selecionado');
-        if (!selecionado) {
-            alert('Selecione uma opção para continuar.');
-            return false;
-        }
+        if (!selecionado) { alert('Selecione uma opção para continuar.'); return false; }
         var campos = {1:'operadora',2:'vidas',3:'tempo_plano',4:'custo_plano',5:'energia_valor',6:'energia_tipo',7:'regime',8:'revisao_tributaria',9:'telecom'};
         respostas[campos[etapaAtual]] = selecionado.getAttribute('data-valor');
         return true;
     }
 
-    function gerarRelatorio() {
-        fecharModal();
-        var eco = calcularEconomia();
-        var div = document.createElement('div');
-        div.id = 'relatorio-resultado';
-        div.className = 'fixed inset-0 z-[200] bg-dark overflow-y-auto';
-        div.innerHTML = montarRelatorio(eco);
-        document.body.appendChild(div);
-    }
-
+    /* ========== CALCULAR ECONOMIA ========== */
     function calcularEconomia() {
-        var saude = 0, energia = 0, tributos = 0, telecom = 0;
-
-        var custoMap = {'ate2k':2000,'2-5k':5000,'5-10k':10000,'10-20k':20000,'20k+':35000};
-        var custoBase = custoMap[respostas.custo_plano] || 5000;
-        if (respostas.tempo_plano === '5+' || respostas.tempo_plano === '3-4') {
-            saude = Math.round(custoBase * 0.20);
-        } else {
-            saude = Math.round(custoBase * 0.12);
-        }
-
-        var energiaMap = {'ate1k':1000,'1-3k':3000,'3-6k':6000,'6-10k':10000,'10k+':18000};
-        var energiaBase = energiaMap[respostas.energia_valor] || 3000;
-        if (respostas.energia_tipo === 'media' || respostas.energia_tipo === 'alta') {
-            energia = Math.round(energiaBase * 0.25);
-        } else {
-            energia = Math.round(energiaBase * 0.15);
-        }
-
-        var fatMap = {'20-50k':35000,'50-150k':100000,'150-500k':325000,'500k-1m':750000,'1m-2m':1500000,'2m+':3000000};
-        var fatBase = fatMap[respostas.faturamento] || 100000;
-        if (respostas.revisao_tributaria === 'nao' || respostas.revisao_tributaria === 'nao_sei') {
-            tributos = Math.round(fatBase * 0.03);
-        } else {
-            tributos = Math.round(fatBase * 0.01);
-        }
-
-        var telMap = {'ate500':500,'500-1k':1000,'1-3k':3000,'3k+':5000};
-        var telBase = telMap[respostas.telecom] || 1000;
-        telecom = Math.round(telBase * 0.20);
-
-        return {saude:saude, energia:energia, tributos:tributos, telecom:telecom, total:saude+energia+tributos+telecom};
+        var saude=0, energia=0, tributos=0, telecom=0;
+        var custoMap={'ate2k':2000,'2-5k':5000,'5-10k':10000,'10-20k':20000,'20k+':35000};
+        var custoBase=custoMap[respostas.custo_plano]||5000;
+        if(respostas.tempo_plano==='5+'||respostas.tempo_plano==='3-4'){saude=Math.round(custoBase*0.20);}
+        else{saude=Math.round(custoBase*0.12);}
+        var energiaMap={'ate1k':1000,'1-3k':3000,'3-6k':6000,'6-10k':10000,'10k+':18000};
+        var energiaBase=energiaMap[respostas.energia_valor]||3000;
+        if(respostas.energia_tipo==='media'||respostas.energia_tipo==='alta'){energia=Math.round(energiaBase*0.25);}
+        else{energia=Math.round(energiaBase*0.15);}
+        var fatMap={'20-50k':35000,'50-150k':100000,'150-500k':325000,'500k-1m':750000,'1m-2m':1500000,'2m+':3000000};
+        var fatBase=fatMap[respostas.faturamento]||100000;
+        if(respostas.revisao_tributaria==='nao'||respostas.revisao_tributaria==='nao_sei'){tributos=Math.round(fatBase*0.03);}
+        else{tributos=Math.round(fatBase*0.01);}
+        var telMap={'ate500':500,'500-1k':1000,'1-3k':3000,'3k+':5000};
+        var telBase=telMap[respostas.telecom]||1000;
+        telecom=Math.round(telBase*0.20);
+        return{saude:saude,energia:energia,tributos:tributos,telecom:telecom,total:saude+energia+tributos+telecom};
     }
 
-    function fmt(n) {
-        return n.toLocaleString('pt-BR');
+    /* ========== TELA DE PAGAMENTO ========== */
+    function mostrarTelaPagamento() {
+        fecharModal();
+        economiaDados = calcularEconomia();
+        document.getElementById('preview-economia').textContent = 'R$ ' + fmt(economiaDados.total) + '/mês';
+        document.getElementById('preview-anual').textContent = 'R$ ' + fmt(economiaDados.total * 12) + '/ano';
+        document.getElementById('tela-pagamento').classList.remove('modal-hidden');
+        document.body.style.overflow = 'hidden';
+    }
+    function fecharPagamento() {
+        document.getElementById('tela-pagamento').classList.add('modal-hidden');
+        document.body.style.overflow = '';
     }
 
-    function montarRelatorio(eco) {
+    /* ========== ABAS PIX / CARTÃO ========== */
+    function mostrarPix() {
+        document.getElementById('conteudo-pix').classList.remove('modal-hidden');
+        document.getElementById('conteudo-cartao').classList.add('modal-hidden');
+        document.getElementById('aba-pix').className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-primary text-white';
+        document.getElementById('aba-cartao').className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/5 text-textGray border border-white/10';
+    }
+    function mostrarCartao() {
+        document.getElementById('conteudo-pix').classList.add('modal-hidden');
+        document.getElementById('conteudo-cartao').classList.remove('modal-hidden');
+        document.getElementById('aba-cartao').className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-primary text-white';
+        document.getElementById('aba-pix').className = 'flex-1 py-2.5 rounded-xl text-sm font-bold transition-all bg-white/5 text-textGray border border-white/10';
+    }
+
+    /* ========== COPIAR PIX ========== */
+    function copiarPix() {
+        var codigo = document.querySelector('#conteudo-pix .font-mono');
+        if (codigo) {
+            navigator.clipboard.writeText(codigo.textContent).then(function() {
+                alert('Código PIX copiado!');
+            });
+        }
+    }
+
+    /* ========== CONFIRMAR PAGAMENTO PIX ========== */
+    function confirmarPagamento() {
+        fecharPagamento();
+        mostrarProcessando();
+    }
+
+    /* ========== PAGAR CARTÃO ========== */
+    function pagarCartao() {
+        var num = document.getElementById('cartao-numero').value.trim();
+        var val = document.getElementById('cartao-validade').value.trim();
+        var cvv = document.getElementById('cartao-cvv').value.trim();
+        var nomec = document.getElementById('cartao-nome').value.trim();
+        if (!num || !val || !cvv || !nomec) { alert('Preencha todos os dados do cartão.'); return; }
+        fecharPagamento();
+        mostrarProcessando();
+    }
+
+    /* ========== ANIMAÇÃO PROCESSANDO ========== */
+    function mostrarProcessando() {
+        var div = document.createElement('div');
+        div.id = 'tela-processando';
+        div.className = 'fixed inset-0 z-[200] bg-dark flex items-center justify-center';
+        div.innerHTML = '<div class="text-center"><div class="w-16 h-16 border-4 border-primary/30 border-t-primary rounded-full animate-spin mx-auto mb-6"></div><h2 class="text-white font-bold text-xl mb-2">Processando pagamento...</h2><p class="text-textGray text-sm">Gerando seu relatório personalizado</p></div>';
+        document.body.appendChild(div);
+        setTimeout(function() {
+            document.getElementById('tela-processando').remove();
+            gerarRelatorio();
+        }, 3000);
+    }
+
+    /* ========== FORMATAR NÚMERO ========== */
+    function fmt(n) { return n.toLocaleString('pt-BR'); }
+
+    /* ========== GERAR RELATÓRIO ========== */
+    function gerarRelatorio() {
+        var eco = economiaDados;
         var anual = eco.total * 12;
+
+        var wppNumero = '5511999999999';
+        var wppMsg = encodeURIComponent(
+            'Olá! Sou ' + respostas.nome + ' da empresa ' + respostas.empresa + '.\n\n' +
+            'Acabei de gerar meu Relatório de Eficiência e o diagnóstico apontou uma economia potencial de R$ ' + fmt(eco.total) + '/mês (R$ ' + fmt(anual) + '/ano).\n\n' +
+            'Quero entender os próximos passos para capturar essa economia na prática.\n\n' +
+            'Meu telefone: ' + respostas.telefone + '\nMeu e-mail: ' + respostas.email
+        );
+        var wppLink = 'https://wa.me/' + wppNumero + '?text=' + wppMsg;
+
         var html = '';
+        html += '<div class="fixed inset-0 z-[250] bg-dark overflow-y-auto" id="relatorio-resultado">';
         html += '<div class="max-w-3xl mx-auto px-6 py-12">';
 
+        /* Cabeçalho */
         html += '<div class="text-center mb-10">';
-        html += '<div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-1.5 mb-4">';
-        html += '<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>';
-        html += '<span class="text-green-400 text-sm font-medium">Relatório gerado com sucesso</span>';
-        html += '</div>';
+        html += '<div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-1.5 mb-4"><span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span><span class="text-green-400 text-sm font-medium">Pagamento confirmado — Relatório liberado</span></div>';
         html += '<h1 class="text-3xl md:text-4xl font-black mb-2">Relatório de Eficiência Financeira</h1>';
         html += '<p class="text-textGray">' + respostas.empresa + ' — ' + respostas.nome + '</p>';
         html += '</div>';
 
+        /* Box economia */
         html += '<div class="bg-primary/10 border border-primary/30 rounded-2xl p-8 text-center mb-8">';
         html += '<p class="text-textGray text-sm mb-1">Economia mensal estimada</p>';
         html += '<p class="text-5xl font-black text-primary">R$ ' + fmt(eco.total) + '</p>';
         html += '<p class="text-textGray text-sm mt-2">Potencial anual: <strong class="text-white">R$ ' + fmt(anual) + '</strong></p>';
         html += '</div>';
 
+        /* Cards por área */
         html += '<div class="grid grid-cols-2 gap-4 mb-8">';
-        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">🏥</span><p class="text-textGray text-xs">Saúde Corporativa</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.saude) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
-        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">⚡</span><p class="text-textGray text-xs">Energia</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.energia) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
-        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">📋</span><p class="text-textGray text-xs">Tributário</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.tributos) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
-        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">🏭</span><p class="text-textGray text-xs">Telecom</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.telecom) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-[#111] border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">🏥</span><p class="text-textGray text-xs">Saúde Corporativa</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.saude) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-[#111] border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">⚡</span><p class="text-textGray text-xs">Energia</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.energia) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-[#111] border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">📋</span><p class="text-textGray text-xs">Tributário</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.tributos) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-[#111] border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">🏭</span><p class="text-textGray text-xs">Telecom</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.telecom) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
         html += '</div>';
 
-        html += '<div class="bg-darkCard border border-white/5 rounded-2xl p-6 mb-8">';
-        html += '<h3 class="text-white font-bold mb-4">Recomendações</h3>';
+        /* Recomendações */
+        html += '<div class="bg-[#111] border border-white/5 rounded-2xl p-6 mb-8">';
+        html += '<h3 class="text-white font-bold mb-4">📌 Recomendações prioritárias</h3>';
         html += '<ul class="space-y-3 text-sm">';
-        if (eco.saude > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar plano de saúde — economia de até <strong class="text-white">R$ ' + fmt(eco.saude) + '/mês</strong></span></li>';
-        if (eco.energia > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Migrar para mercado livre de energia — economia de até <strong class="text-white">R$ ' + fmt(eco.energia) + '/mês</strong></span></li>';
-        if (eco.tributos > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Revisão tributária completa — economia de até <strong class="text-white">R$ ' + fmt(eco.tributos) + '/mês</strong></span></li>';
-        if (eco.telecom > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar contratos de telecom — economia de até <strong class="text-white">R$ ' + fmt(eco.telecom) + '/mês</strong></span></li>';
+        if(eco.saude>0) html+='<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar plano de saúde — economia de até <strong class="text-white">R$ '+fmt(eco.saude)+'/mês</strong></span></li>';
+        if(eco.energia>0) html+='<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Avaliar mercado livre de energia — economia de até <strong class="text-white">R$ '+fmt(eco.energia)+'/mês</strong></span></li>';
+        if(eco.tributos>0) html+='<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Revisão tributária completa — economia de até <strong class="text-white">R$ '+fmt(eco.tributos)+'/mês</strong></span></li>';
+        if(eco.telecom>0) html+='<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar contratos de telecom e fornecedores — economia de até <strong class="text-white">R$ '+fmt(eco.telecom)+'/mês</strong></span></li>';
         html += '</ul>';
         html += '</div>';
 
-        html += '<div class="text-center space-y-4">';
-        html += '<a href="https://wa.me/5511999999999?text=Olá! Fiz o diagnóstico e quero saber mais sobre a economia de R$ ' + fmt(eco.total) + '/mês para a empresa ' + encodeURIComponent(respostas.empresa) + '" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all">Falar com Consultor no WhatsApp</a>';
-        html += '<p class="text-textGray text-sm">ou</p>';
-        html += '<button onclick="document.getElementById(\'relatorio-resultado\').remove()" class="text-primary hover:underline text-sm">Voltar ao início</button>';
+        /* ========== CTA FORTE WHATSAPP ========== */
+        html += '<div class="bg-gradient-to-b from-green-900/30 to-green-900/10 border border-green-500/30 rounded-2xl p-8 mb-8">';
+        html += '<div class="text-center">';
+        html += '<h3 class="text-2xl md:text-3xl font-black text-white mb-3">O diagnóstico revelou <span class="text-primary">R$ ' + fmt(anual) + '/ano</span> em economia potencial.</h3>';
+        html += '<p class="text-textGray text-base mb-2">Mas um número no papel não reduz custo.</p>';
+        html += '<p class="text-white font-bold text-lg mb-6">Você precisa de um plano de ação. E nós podemos montar ele pra você — <span class="text-green-400">sem compromisso.</span></p>';
+
+        html += '<div class="bg-[#111] border border-white/10 rounded-xl p-5 mb-6 text-left">';
+        html += '<p class="text-white font-bold mb-3">O que acontece quando você clica no botão abaixo:</p>';
+        html += '<ul class="space-y-2 text-sm">';
+        html += '<li class="flex gap-2"><span class="text-green-400">✅</span><span class="text-textGray">Um especialista analisa seu relatório em detalhes</span></li>';
+        html += '<li class="flex gap-2"><span class="text-green-400">✅</span><span class="text-textGray">Você recebe um plano de ação personalizado por área</span></li>';
+        html += '<li class="flex gap-2"><span class="text-green-400">✅</span><span class="text-textGray">Descobre o valor exato que pode recuperar nos próximos 90 dias</span></li>';
+        html += '<li class="flex gap-2"><span class="text-green-400">✅</span><span class="text-textGray">Sem compromisso, sem contrato, sem pegadinha</span></li>';
+        html += '</ul>';
+        html += '</div>';
+
+        html += '<a href="' + wppLink + '" target="_blank" class="inline-block w-full bg-green-600 hover:bg-green-500 text-white py-5 rounded-xl text-xl font-black transition-all shadow-lg shadow-green-600/25 hover:scale-[1.02]">';
+        html += '💬 QUERO CAPTURAR ESSA ECONOMIA →';
+        html += '</a>';
+
+        html += '<p class="text-green-400/60 text-xs mt-4">⚡ Tempo médio de resposta: menos de 2 minutos</p>';
+        html += '</div>';
+        html += '</div>';
+
+        /* Garantia + urgência */
+        html += '<div class="bg-[#111] border border-yellow-500/20 rounded-2xl p-6 mb-8 text-center">';
+        html += '<p class="text-yellow-400 font-bold text-sm mb-2">⏰ Atenção: esses valores mudam</p>';
+        html += '<p class="text-textGray text-sm">Tarifas de energia, alíquotas tributárias e condições de crédito mudam frequentemente. As oportunidades identificadas neste relatório refletem o cenário atual. Quanto mais rápido você agir, maior o valor recuperado.</p>';
+        html += '</div>';
+
+        /* Segundo CTA */
+        html += '<div class="text-center mb-8">';
+        html += '<p class="text-white font-bold text-lg mb-4">Não deixe R$ ' + fmt(anual) + ' na mesa.</p>';
+        html += '<a href="' + wppLink + '" target="_blank" class="inline-block bg-green-600 hover:bg-green-500 text-white px-10 py-4 rounded-xl text-lg font-black transition-all shadow-lg shadow-green-600/25">';
+        html += '💬 FALAR COM ESPECIALISTA AGORA';
+        html += '</a>';
+        html += '</div>';
+
+        /* Voltar */
+        html += '<div class="text-center pt-6 border-t border-white/5">';
+        html += '<button onclick="document.getElementById(\'relatorio-resultado\').remove();document.body.style.overflow=\'\'" class="text-textGray hover:text-primary text-sm transition-all">← Voltar ao início</button>';
         html += '</div>';
 
         html += '</div>';
-        return html;
+        html += '</div>';
+
+        var div = document.createElement('div');
+        div.innerHTML = html;
+        document.body.appendChild(div.firstChild);
+        document.body.style.overflow = 'hidden';
     }
+
+    /* ========== MÁSCARA TELEFONE ========== */
+    document.getElementById('campo-telefone').addEventListener('input', function(e) {
+        var v = e.target.value.replace(/\D/g, '');
+        if (v.length > 11) v = v.substring(0, 11);
+        if (v.length > 6) { v = '(' + v.substring(0,2) + ') ' + v.substring(2,7) + '-' + v.substring(7); }
+        else if (v.length > 2) { v = '(' + v.substring(0,2) + ') ' + v.substring(2); }
+        else if (v.length > 0) { v = '(' + v; }
+        e.target.value = v;
+    });
+
+    /* ========== MÁSCARA CARTÃO ========== */
+    document.getElementById('cartao-numero').addEventListener('input', function(e) {
+        var v = e.target.value.replace(/\D/g, '');
+        if (v.length > 16) v = v.substring(0, 16);
+        v = v.replace(/(\d{4})/g, '$1 ').trim();
+        e.target.value = v;
+    });
+    document.getElementById('cartao-validade').addEventListener('input', function(e) {
+        var v = e.target.value.replace(/\D/g, '');
+        if (v.length > 4) v = v.substring(0, 4);
+        if (v.length > 2) v = v.substring(0,2) + '/' + v.substring(2);
+        e.target.value = v;
+    });
 </script>
 
 </body>
