@@ -1346,6 +1346,214 @@
         </div>
     </div>
 </div>
+    <!-- ======== MODAL DO QUESTIONÁRIO ======== -->
+    <div id="modal-questionario" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="modal-overlay"></div>
+        <div class="relative bg-[#111] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-white/10">
+            
+            <!-- Header do Modal -->
+            <div class="sticky top-0 bg-[#111] border-b border-white/10 p-6 flex items-center justify-between z-10">
+                <div>
+                    <h2 class="text-white font-bold text-xl" id="modal-titulo">Dados da Empresa</h2>
+                    <p class="text-textGray text-sm mt-1" id="modal-subtitulo">Preencha para personalizar seu relatório</p>
+                </div>
+                <button id="btn-fechar-modal" class="text-textGray hover:text-white text-2xl">&times;</button>
+            </div>
+
+            <!-- Barra de Progresso -->
+            <div class="px-6 pt-4">
+                <div class="flex justify-between text-xs text-textGray mb-2">
+                    <span id="progresso-texto">Etapa 1 de 8</span>
+                    <span id="progresso-percent">0%</span>
+                </div>
+                <div class="w-full bg-white/10 rounded-full h-2">
+                    <div id="progresso-barra" class="bg-primary h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Container das Etapas -->
+            <div class="p-6">
+
+                <!-- ETAPA 0: Dados da Empresa -->
+                <div class="etapa" data-etapa="0">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">Nome completo *</label>
+                            <input type="text" id="qual-nome" placeholder="Seu nome" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-primary focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">E-mail corporativo *</label>
+                            <input type="email" id="qual-email" placeholder="seu@empresa.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-primary focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">WhatsApp *</label>
+                            <input type="tel" id="qual-telefone" placeholder="(11) 99999-9999" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-primary focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">Nome da empresa *</label>
+                            <input type="text" id="qual-empresa" placeholder="Empresa LTDA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-primary focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">CNPJ</label>
+                            <input type="text" id="qual-cnpj" placeholder="00.000.000/0000-00" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:border-primary focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">Setor de atuação *</label>
+                            <select id="qual-setor" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+                                <option value="">Selecione</option>
+                                <option value="comercio">Comércio</option>
+                                <option value="servicos">Serviços</option>
+                                <option value="industria">Indústria</option>
+                                <option value="tecnologia">Tecnologia</option>
+                                <option value="saude">Saúde</option>
+                                <option value="educacao">Educação</option>
+                                <option value="alimentacao">Alimentação</option>
+                                <option value="construcao">Construção</option>
+                                <option value="logistica">Logística</option>
+                                <option value="outro">Outro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">Faturamento mensal *</label>
+                            <select id="qual-faturamento" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+                                <option value="">Selecione</option>
+                                <option value="20-50k">R$ 20 mil – R$ 50 mil</option>
+                                <option value="50-150k">R$ 50 mil – R$ 150 mil</option>
+                                <option value="150-500k">R$ 150 mil – R$ 500 mil</option>
+                                <option value="500k-1m">R$ 500 mil – R$ 1 milhão</option>
+                                <option value="1m-2m">R$ 1 milhão – R$ 2 milhões</option>
+                                <option value="2m+">Acima de R$ 2 milhões</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-white text-sm font-medium mb-2 block">Nº de funcionários *</label>
+                            <select id="qual-funcionarios" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+                                <option value="">Selecione</option>
+                                <option value="1-10">1 a 10</option>
+                                <option value="11-30">11 a 30</option>
+                                <option value="31-50">31 a 50</option>
+                                <option value="51-100">51 a 100</option>
+                                <option value="100+">Mais de 100</option>
+                            </select>
+                        </div>
+                        <p class="text-textGray text-xs">🔒 Seus dados estão seguros. Sem spam, prometemos.</p>
+                    </div>
+                </div>
+               <!-- ETAPA 1: Saúde (Operadora) -->
+                <div class="etapa hidden" data-etapa="1">
+                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
+                    <p class="text-textGray text-sm mb-6">Qual a operadora atual do plano?</p>
+                    <div class="grid grid-cols-2 gap-3" id="grupo-operadora">
+                        <button data-valor="bradesco" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Bradesco</button>
+                        <button data-valor="sulamerica" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">SulAmérica</button>
+                        <button data-valor="amil" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Amil</button>
+                        <button data-valor="porto" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Porto Seguro</button>
+                        <button data-valor="omint" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Omint</button>
+                        <button data-valor="unimed" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Unimed</button>
+                        <button data-valor="hapvida" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Hapvida/GNDI</button>
+                        <button data-valor="outra" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Outra</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 2: Saúde (Vidas) -->
+                <div class="etapa hidden" data-etapa="2">
+                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
+                    <p class="text-textGray text-sm mb-6">Quantas vidas no plano?</p>
+                    <div class="grid grid-cols-2 gap-3" id="grupo-vidas">
+                        <button data-valor="ate10" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até 10</button>
+                        <button data-valor="11-30" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">11 a 30</button>
+                        <button data-valor="31-60" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">31 a 60</button>
+                        <button data-valor="61+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Mais de 61</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 3: Saúde (Tempo de plano) -->
+                <div class="etapa hidden" data-etapa="3">
+                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
+                    <p class="text-textGray text-sm mb-6">Há quanto tempo está com esse plano?</p>
+                    <div class="grid grid-cols-2 gap-3" id="grupo-tempo_plano">
+                        <button data-valor="menos1" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Menos de 1 ano</button>
+                        <button data-valor="1-2" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">1 a 2 anos</button>
+                        <button data-valor="3-4" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">3 a 4 anos</button>
+                        <button data-valor="5+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">5 anos ou mais</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 4: Saúde (Custo) -->
+                <div class="etapa hidden" data-etapa="4">
+                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
+                    <p class="text-textGray text-sm mb-6">Quanto paga por mês no plano?</p>
+                    <div class="grid grid-cols-2 gap-3" id="grupo-custo_plano">
+                        <button data-valor="ate2k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 2 mil</button>
+                        <button data-valor="2-5k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 2 mil – R$ 5 mil</button>
+                        <button data-valor="5-10k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 5 mil – R$ 10 mil</button>
+                        <button data-valor="10-20k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 10 mil – R$ 20 mil</button>
+                        <button data-valor="20k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 20 mil</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 5: Energia -->
+                <div class="etapa hidden" data-etapa="5">
+                    <h3 class="text-white font-bold text-lg mb-2">⚡ Energia Elétrica</h3>
+                    <p class="text-textGray text-sm mb-6">Quanto paga de energia por mês?</p>
+                    <div class="grid grid-cols-2 gap-3" id="grupo-energia_valor">
+                        <button data-valor="ate1k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 1 mil</button>
+                        <button data-valor="1-3k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 1 mil – R$ 3 mil</button>
+                        <button data-valor="3-6k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 3 mil – R$ 6 mil</button>
+                        <button data-valor="6-10k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 6 mil – R$ 10 mil</button>
+                        <button data-valor="10k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 10 mil</button>
+                    </div>
+                </div>
+                <!-- ETAPA 6: Energia (Tipo) -->
+                <div class="etapa hidden" data-etapa="6">
+                    <h3 class="text-white font-bold text-lg mb-2">⚡ Energia Elétrica</h3>
+                    <p class="text-textGray text-sm mb-6">Qual o tipo de conexão?</p>
+                    <div class="grid grid-cols-1 gap-3" id="grupo-energia_tipo">
+                        <button data-valor="baixa" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Baixa tensão (residencial/comercial)</button>
+                        <button data-valor="media" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Média tensão (indústria/grande comércio)</button>
+                        <button data-valor="alta" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Alta tensão</button>
+                        <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 7: Tributário -->
+                <div class="etapa hidden" data-etapa="7">
+                    <h3 class="text-white font-bold text-lg mb-2">📋 Tributário</h3>
+                    <p class="text-textGray text-sm mb-6">Qual o regime tributário da empresa?</p>
+                    <div class="grid grid-cols-1 gap-3" id="grupo-regime">
+                        <button data-valor="simples" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Simples Nacional</button>
+                        <button data-valor="presumido" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Lucro Presumido</button>
+                        <button data-valor="real" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Lucro Real</button>
+                        <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
+                    </div>
+                </div>
+
+                <!-- ETAPA 8: Fornecedores -->
+                <div class="etapa hidden" data-etapa="8">
+                    <h3 class="text-white font-bold text-lg mb-2">🏭 Fornecedores / Telecom</h3>
+                    <p class="text-textGray text-sm mb-6">Quanto gasta por mês com telefonia e internet?</p>
+                    <div class="grid grid-cols-2 gap-3" id="grupo-telecom">
+                        <button data-valor="ate500" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 500</button>
+                        <button data-valor="500-1k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 500 – R$ 1 mil</button>
+                        <button data-valor="1-3k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 1 mil – R$ 3 mil</button>
+                        <button data-valor="3k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 3 mil</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Botões de Navegação -->
+            <div class="sticky bottom-0 bg-[#111] border-t border-white/10 p-6 flex justify-between">
+                <button id="btn-voltar" class="hidden px-6 py-3 border border-white/10 rounded-xl text-white hover:bg-white/5 transition-all">
+                    ← Voltar
+                </button>
+                <button id="btn-avancar" class="ml-auto px-8 py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all">
+                    Próximo →
+                </button>
+            </div>
+
+        </div>
+    </div>
 <script>
 // ============================================
 // ECONOMIZA 360 — RELATÓRIO DE EFICIÊNCIA
@@ -2315,4 +2523,6 @@ function priorizarDentroDaCategoria(leads) {
         return (fatOrder[b.faturamento] || 0) - (fatOrder[a.faturamento] || 0);
     });
 }
-            </script> </body> </html>
+            </script>
+        </body> 
+        </html>
