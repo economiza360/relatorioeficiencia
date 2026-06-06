@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+	<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -13,6 +13,7 @@
                         primary: '#FF6600',
                         dark: '#0a0a0a',
                         darkCard: '#111111',
+                        cardBorder: '#1a1a1a',
                         textGray: '#a0a0a0'
                     }
                 }
@@ -20,556 +21,726 @@
         }
     </script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #0a0a0a; font-family: 'Segoe UI', sans-serif; }
-        .btn-opcao.selecionado { border-color: #FF6600 !important; background: rgba(255,102,0,0.15) !important; }
-        .hidden { display: none !important; }
-        select option { background: #111; color: #fff; }
-        .fade-in { animation: fadeIn 0.3s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { background:#0a0a0a; font-family:'Segoe UI',system-ui,sans-serif; }
+        .btn-opcao.selecionado { border-color:#FF6600!important; background:rgba(255,102,0,0.15)!important; }
+        .modal-hidden { display:none!important; }
+        select option { background:#111; color:#fff; }
+        .fade-in { animation:fadeIn .3s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
     </style>
 </head>
 <body class="bg-dark text-white min-h-screen">
 
-    <!-- NAVBAR -->
-    <nav class="fixed top-0 w-full z-50 bg-dark/90 backdrop-blur-md border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center font-bold text-sm">E</div>
-                <span class="text-white font-bold text-lg">Economiza 360</span>
-            </div>
-            <button onclick="abrirModal()" class="bg-primary hover:bg-primary/90 text-white px-5 py-2 rounded-full text-sm font-semibold transition-all">
-                Gerar Relatório
-            </button>
+<!-- ==================== NAVBAR ==================== -->
+<nav class="fixed top-0 w-full z-50 bg-dark/95 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <div class="w-9 h-9 bg-primary rounded-lg flex items-center justify-center font-black text-sm text-white">EZ</div>
+            <span class="font-bold text-lg"><span class="text-white">Economiza</span> <span class="text-primary">360</span></span>
         </div>
-    </nav>
+        <button onclick="abrirModal()" class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all">
+            Gerar Relatório
+        </button>
+    </div>
+</nav>
 
-    <!-- HERO -->
-    <section class="pt-32 pb-20 px-6">
-        <div class="max-w-4xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-4 py-1.5 mb-6">
-                <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
-                <span class="text-primary text-sm font-medium">Diagnóstico gratuito para empresas</span>
-            </div>
-            <h1 class="text-4xl md:text-6xl font-black leading-tight mb-6">
-                Descubra quanto sua empresa
-                <span class="text-primary"> pode economizar</span>
-            </h1>
-            <p class="text-textGray text-lg md:text-xl max-w-2xl mx-auto mb-10">
-                Responda algumas perguntas e receba um relatório personalizado com oportunidades reais de redução de custos em saúde, energia, tributos e fornecedores.
-            </p>
-            <button onclick="abrirModal()" class="bg-primary hover:scale-105 text-white px-8 py-4 rounded-full text-lg font-bold transition-all shadow-lg shadow-primary/25">
-                Começar Diagnóstico Gratuito →
-            </button>
-            <p class="text-textGray text-sm mt-4">✓ Leva menos de 3 minutos &nbsp; ✓ 100% gratuito &nbsp; ✓ Sem compromisso</p>
+<!-- ==================== HERO ==================== -->
+<section class="pt-28 pb-16 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 rounded-full px-5 py-2 mb-8">
+            <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+            <span class="text-primary text-sm font-semibold tracking-wide uppercase">Relatório de Eficiência Financeira</span>
         </div>
-    </section>
+        <h1 class="text-4xl md:text-6xl font-black leading-[1.1] mb-6">
+            Sua empresa fatura.<br>
+            Sua empresa cresce.<br>
+            <span class="text-primary">Mas ela é eficiente?</span>
+        </h1>
+        <p class="text-textGray text-lg max-w-2xl mx-auto mb-3">
+            8 em cada 10 empresas pagam mais imposto, mais energia, mais juros e mais caro nos fornecedores do que deveriam.
+        </p>
+        <p class="text-white font-bold text-lg mb-10">Sem saber. Todos os meses.</p>
+        <button onclick="abrirModal()" class="bg-primary hover:bg-primary/90 text-white px-10 py-4 rounded-xl text-lg font-black uppercase tracking-wide transition-all shadow-lg shadow-primary/20">
+            GERAR MEU RELATÓRIO DE EFICIÊNCIA
+        </button>
+    </div>
+</section>
 
-    <!-- COMO FUNCIONA -->
-    <section class="py-20 px-6 border-t border-white/5">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12">Como funciona</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <span class="text-primary text-2xl font-bold">1</span>
-                    </div>
-                    <h3 class="text-white font-bold mb-2">Responda o questionário</h3>
-                    <p class="text-textGray text-sm">Perguntas simples sobre sua operação atual em 4 áreas-chave.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <span class="text-primary text-2xl font-bold">2</span>
-                    </div>
-                    <h3 class="text-white font-bold mb-2">Análise inteligente</h3>
-                    <p class="text-textGray text-sm">Nosso sistema cruza seus dados com benchmarks de mercado.</p>
-                </div>
-                <div class="text-center">
-                    <div class="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                        <span class="text-primary text-2xl font-bold">3</span>
-                    </div>
-                    <h3 class="text-white font-bold mb-2">Receba o relatório</h3>
-                    <p class="text-textGray text-sm">Relatório PDF com economia estimada e plano de ação.</p>
-                </div>
-            </div>
+<!-- ==================== MÉTRICAS ==================== -->
+<section class="py-12 px-6">
+    <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-center gap-10 md:gap-16 text-center">
+        <div>
+            <p class="text-primary text-3xl md:text-4xl font-black">4.700+</p>
+            <p class="text-textGray text-sm mt-1">empresas analisadas</p>
         </div>
-    </section>
-
-    <!-- ÁREAS -->
-    <section class="py-20 px-6 border-t border-white/5">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-bold text-center mb-12">Áreas que analisamos</h2>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
-                    <span class="text-3xl mb-3 block">🏥</span>
-                    <h3 class="text-white font-bold text-lg mb-2">Plano de Saúde</h3>
-                    <p class="text-textGray text-sm">Renegociação de planos, análise de sinistralidade e alternativas de mercado.</p>
-                </div>
-                <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
-                    <span class="text-3xl mb-3 block">⚡</span>
-                    <h3 class="text-white font-bold text-lg mb-2">Energia Elétrica</h3>
-                    <p class="text-textGray text-sm">Mercado livre, eficiência energética e redução de demanda contratada.</p>
-                </div>
-                <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
-                    <span class="text-3xl mb-3 block">📋</span>
-                    <h3 class="text-white font-bold text-lg mb-2">Tributário</h3>
-                    <p class="text-textGray text-sm">Revisão de regime tributário, recuperação de créditos e incentivos fiscais.</p>
-                </div>
-                <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
-                    <span class="text-3xl mb-3 block">🏭</span>
-                    <h3 class="text-white font-bold text-lg mb-2">Telecom e Fornecedores</h3>
-                    <p class="text-textGray text-sm">Renegociação de contratos de telefonia, internet e fornecedores recorrentes.</p>
-                </div>
-            </div>
+        <div>
+            <p class="text-primary text-3xl md:text-4xl font-black">R$ 47M+</p>
+            <p class="text-textGray text-sm mt-1">em desperdícios identificados</p>
         </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="py-20 px-6 border-t border-white/5">
-        <div class="max-w-3xl mx-auto text-center">
-            <h2 class="text-3xl font-bold mb-4">Pronto para descobrir sua economia?</h2>
-            <p class="text-textGray mb-8">Empresas que fizeram o diagnóstico encontraram em média 15% a 30% de redução nos custos operacionais.</p>
-            <button onclick="abrirModal()" class="bg-primary hover:scale-105 text-white px-8 py-4 rounded-full text-lg font-bold transition-all shadow-lg shadow-primary/25">
-                Gerar Meu Relatório Agora →
-            </button>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="py-8 px-6 border-t border-white/5 text-center">
-        <p class="text-textGray text-sm">© 2026 Economiza 360. Todos os direitos reservados.</p>
-    </footer>
-    <!-- MODAL DO QUESTIONÁRIO -->
-    <div id="modal-questionario" class="hidden fixed inset-0 z-[100] flex items-center justify-center">
-        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="fecharModal()"></div>
-        <div class="relative bg-[#111] border border-white/10 rounded-2xl w-full max-w-lg mx-4 max-h-[90vh] flex flex-col">
-
-            <!-- Header do Modal -->
-            <div class="p-6 border-b border-white/10 flex items-center justify-between">
-                <div>
-                    <h2 class="text-white font-bold text-lg">Diagnóstico Financeiro</h2>
-                    <p class="text-textGray text-sm mt-1">Etapa <span id="etapa-num">1</span> de 10</p>
-                </div>
-                <button onclick="fecharModal()" class="text-textGray hover:text-white text-2xl leading-none">&times;</button>
-            </div>
-
-            <!-- Barra de Progresso -->
-            <div class="w-full bg-white/5 h-1">
-                <div id="barra-progresso" class="bg-primary h-1 transition-all duration-300" style="width:10%"></div>
-            </div>
-
-            <!-- Conteúdo das Etapas -->
-            <div class="p-6 overflow-y-auto flex-1" id="conteudo-etapas">
-
-                <!-- ETAPA 0: Nome e Empresa -->
-                <div class="etapa fade-in" data-etapa="0">
-                    <h3 class="text-white font-bold text-lg mb-2">👋 Vamos começar</h3>
-                    <p class="text-textGray text-sm mb-6">Precisamos de algumas informações básicas.</p>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="text-textGray text-sm mb-1 block">Seu nome</label>
-                            <input type="text" id="campo-nome" placeholder="Ex: João Silva" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none transition-all">
-                        </div>
-                        <div>
-                            <label class="text-textGray text-sm mb-1 block">Nome da empresa</label>
-                            <input type="text" id="campo-empresa" placeholder="Ex: Silva Comércio LTDA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none transition-all">
-                        </div>
-                        <div>
-                            <label class="text-textGray text-sm mb-1 block">Faturamento mensal</label>
-                            <select id="campo-faturamento" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none transition-all">
-                                <option value="">Selecione...</option>
-                                <option value="20-50k">R$ 20 mil – R$ 50 mil</option>
-                                <option value="50-150k">R$ 50 mil – R$ 150 mil</option>
-                                <option value="150-500k">R$ 150 mil – R$ 500 mil</option>
-                                <option value="500k-1m">R$ 500 mil – R$ 1 milhão</option>
-                                <option value="1m-2m">R$ 1 milhão – R$ 2 milhões</option>
-                                <option value="2m+">Acima de R$ 2 milhões</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="text-textGray text-sm mb-1 block">Segmento</label>
-                            <select id="campo-segmento" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none transition-all">
-                                <option value="">Selecione...</option>
-                                <option value="comercio">Comércio</option>
-                                <option value="servicos">Serviços</option>
-                                <option value="industria">Indústria</option>
-                                <option value="saude">Saúde</option>
-                                <option value="tecnologia">Tecnologia</option>
-                                <option value="construcao">Construção</option>
-                                <option value="educacao">Educação</option>
-                                <option value="outro">Outro</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="text-textGray text-sm mb-1 block">Número de funcionários</label>
-                            <select id="campo-funcionarios" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none transition-all">
-                                <option value="">Selecione...</option>
-                                <option value="1-10">1 a 10</option>
-                                <option value="11-30">11 a 30</option>
-                                <option value="31-60">31 a 60</option>
-                                <option value="61-100">61 a 100</option>
-                                <option value="100+">Mais de 100</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ETAPA 1: Operadora -->
-                <div class="etapa hidden" data-etapa="1">
-                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
-                    <p class="text-textGray text-sm mb-6">Qual a operadora atual?</p>
-                    <div class="grid grid-cols-2 gap-3" id="grupo-operadora">
-                        <button data-valor="bradesco" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Bradesco</button>
-                        <button data-valor="sulamerica" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">SulAmérica</button>
-                        <button data-valor="amil" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Amil</button>
-                        <button data-valor="porto" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Porto Seguro</button>
-                        <button data-valor="unimed" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Unimed</button>
-                        <button data-valor="hapvida" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Hapvida/GNDI</button>
-                        <button data-valor="outra" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Outra</button>
-                        <button data-valor="nao_tem" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não tenho</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 2: Vidas -->
-                <div class="etapa hidden" data-etapa="2">
-                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
-                    <p class="text-textGray text-sm mb-6">Quantas vidas no plano?</p>
-                    <div class="grid grid-cols-2 gap-3" id="grupo-vidas">
-                        <button data-valor="ate10" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até 10</button>
-                        <button data-valor="11-30" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">11 a 30</button>
-                        <button data-valor="31-60" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">31 a 60</button>
-                        <button data-valor="61+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Mais de 61</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 3: Tempo de plano -->
-                <div class="etapa hidden" data-etapa="3">
-                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
-                    <p class="text-textGray text-sm mb-6">Há quanto tempo está com esse plano?</p>
-                    <div class="grid grid-cols-2 gap-3" id="grupo-tempo">
-                        <button data-valor="menos1" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Menos de 1 ano</button>
-                        <button data-valor="1-2" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">1 a 2 anos</button>
-                        <button data-valor="3-4" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">3 a 4 anos</button>
-                        <button data-valor="5+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">5 anos ou mais</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 4: Custo do plano -->
-                <div class="etapa hidden" data-etapa="4">
-                    <h3 class="text-white font-bold text-lg mb-2">🏥 Plano de Saúde</h3>
-                    <p class="text-textGray text-sm mb-6">Quanto paga por mês?</p>
-                    <div class="grid grid-cols-2 gap-3" id="grupo-custo">
-                        <button data-valor="ate2k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 2 mil</button>
-                        <button data-valor="2-5k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 2 mil – R$ 5 mil</button>
-                        <button data-valor="5-10k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 5 mil – R$ 10 mil</button>
-                        <button data-valor="10-20k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 10 mil – R$ 20 mil</button>
-                        <button data-valor="20k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 20 mil</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 5: Energia valor -->
-                <div class="etapa hidden" data-etapa="5">
-                    <h3 class="text-white font-bold text-lg mb-2">⚡ Energia Elétrica</h3>
-                    <p class="text-textGray text-sm mb-6">Quanto paga de energia por mês?</p>
-                    <div class="grid grid-cols-2 gap-3" id="grupo-energia">
-                        <button data-valor="ate1k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 1 mil</button>
-                        <button data-valor="1-3k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 1 mil – R$ 3 mil</button>
-                        <button data-valor="3-6k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 3 mil – R$ 6 mil</button>
-                        <button data-valor="6-10k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 6 mil – R$ 10 mil</button>
-                        <button data-valor="10k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 10 mil</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 6: Energia tipo -->
-                <div class="etapa hidden" data-etapa="6">
-                    <h3 class="text-white font-bold text-lg mb-2">⚡ Energia Elétrica</h3>
-                    <p class="text-textGray text-sm mb-6">Tipo de conexão?</p>
-                    <div class="grid grid-cols-1 gap-3" id="grupo-conexao">
-                        <button data-valor="baixa" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Baixa tensão (residencial/comercial)</button>
-                        <button data-valor="media" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Média tensão (indústria)</button>
-                        <button data-valor="alta" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Alta tensão</button>
-                        <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 7: Regime tributário -->
-                <div class="etapa hidden" data-etapa="7">
-                    <h3 class="text-white font-bold text-lg mb-2">📋 Tributário</h3>
-                    <p class="text-textGray text-sm mb-6">Regime tributário da empresa?</p>
-                    <div class="grid grid-cols-1 gap-3" id="grupo-regime">
-                        <button data-valor="simples" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Simples Nacional</button>
-                        <button data-valor="presumido" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Lucro Presumido</button>
-                        <button data-valor="real" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Lucro Real</button>
-                        <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 8: Revisão tributária -->
-                <div class="etapa hidden" data-etapa="8">
-                    <h3 class="text-white font-bold text-lg mb-2">📋 Tributário</h3>
-                    <p class="text-textGray text-sm mb-6">Já fez revisão tributária nos últimos 2 anos?</p>
-                    <div class="grid grid-cols-1 gap-3" id="grupo-revisao">
-                        <button data-valor="sim" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Sim, já fiz</button>
-                        <button data-valor="nao" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não foi feita nenhuma revisão</button>
-                        <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
-                    </div>
-                </div>
-
-                <!-- ETAPA 9: Telecom -->
-                <div class="etapa hidden" data-etapa="9">
-                    <h3 class="text-white font-bold text-lg mb-2">🏭 Telecom e Fornecedores</h3>
-                    <p class="text-textGray text-sm mb-6">Quanto gasta por mês com telefonia e internet?</p>
-                    <div class="grid grid-cols-2 gap-3" id="grupo-telecom">
-                        <button data-valor="ate500" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 500</button>
-                        <button data-valor="500-1k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 500 – R$ 1 mil</button>
-                        <button data-valor="1-3k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 1 mil – R$ 3 mil</button>
-                        <button data-valor="3k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 3 mil</button>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Botões de Navegação -->
-            <div class="p-6 border-t border-white/10 flex justify-between">
-                <button id="btn-voltar" class="hidden px-6 py-3 border border-white/10 rounded-xl text-white hover:bg-white/5 transition-all">← Voltar</button>
-                <button id="btn-avancar" class="ml-auto px-8 py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all">Próximo →</button>
-            </div>
-
+        <div>
+            <p class="text-white text-3xl md:text-4xl font-black">5</p>
+            <p class="text-textGray text-sm mt-1">dimensões analisadas</p>
         </div>
     </div>
-    <!-- JAVASCRIPT -->
-    <script>
-        let etapaAtual = 0;
-        const totalEtapas = 10;
-        const respostas = {};
+    <div class="text-center mt-6">
+        <span class="text-primary text-2xl">↓</span>
+    </div>
+</section>
 
-        function abrirModal() {
-            document.getElementById('modal-questionario').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-            mostrarEtapa(0);
+<!-- ==================== NÃO É SOBRE FATURAR MAIS ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-5xl font-black leading-tight mb-6">
+            <em>Não é sobre faturar mais.<br>É sobre <span class="text-primary">perder menos.</span></em>
+        </h2>
+        <p class="text-textGray text-base md:text-lg mb-4">
+            O dinheiro que vaza todo mês em ineficiências operacionais não aparece no DRE. Não aparece no fluxo de caixa.
+        </p>
+        <p class="text-white font-bold text-lg mb-10">Mas aparece no lucro que nunca chega.</p>
+        <div class="bg-darkCard border border-white/10 rounded-2xl p-8 max-w-xl mx-auto">
+            <p class="text-primary font-bold text-lg mb-2">Este relatório mostra onde está o vazamento.</p>
+            <p class="text-textGray">Em 3 minutos. Por R$ 19,99.</p>
+        </div>
+    </div>
+</section>
+<!-- ==================== COMO FUNCIONA ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center bg-primary/10 border border-primary/30 rounded-full px-5 py-2 mb-6">
+                <span class="text-primary text-sm font-semibold tracking-wide uppercase">Como Funciona</span>
+            </div>
+            <h2 class="text-3xl md:text-5xl font-black leading-tight">
+                Uma ferramenta.<br><span class="text-primary">Não uma consultoria.</span>
+            </h2>
+            <p class="text-textGray text-base md:text-lg mt-4 max-w-2xl mx-auto">
+                Você responde 20 perguntas sobre sua operação. Nosso algoritmo cruza seus dados com benchmarks de mais de 4.700 empresas brasileiras.
+            </p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Score de Eficiência</h3>
+                <p class="text-textGray text-sm">Nota de 0 a 100 baseada na performance financeira da sua empresa.</p>
+            </div>
+            <div class="bg-darkCard border border-primary/30 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Performance por área</h3>
+                <p class="text-textGray text-sm">Análise em 5 dimensões: saúde, energia, tributário, crédito e fornecedores.</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Benchmark de mercado</h3>
+                <p class="text-textGray text-sm">Comparação direta com empresas do seu porte e setor.</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Estimativa de economia</h3>
+                <p class="text-textGray text-sm">Quanto sua empresa pode otimizar por área, em reais.</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Ações imediatas</h3>
+                <p class="text-textGray text-sm">Passos concretos que você pode executar hoje mesmo.</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Download em PDF</h3>
+                <p class="text-textGray text-sm">Relatório completo para download, compartilhamento e análise.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== ONDE SUA EMPRESA PODE ESTAR VAZANDO ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-black text-center mb-4">
+            Onde sua empresa<br><span class="text-primary">pode estar vazando dinheiro</span>
+        </h2>
+        <div class="mt-12 space-y-6">
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="text-primary font-black text-lg">01</span>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-1">Saúde Corporativa</h3>
+                    <p class="text-textGray text-sm">Plano de saúde, sinistralidade, custo por vida, benchmark por operadora. Empresas pagam em média 28% a mais do que o necessário.</p>
+                </div>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="text-primary font-black text-lg">02</span>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-1">Energia</h3>
+                    <p class="text-textGray text-sm">Tarifa, enquadramento, mercado livre, desperdício por unidade consumidora. A maioria das empresas nunca avaliou alternativas.</p>
+                </div>
+            </div>
+            <div class="bg-darkCard border border-primary/30 rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="text-primary font-black text-lg">03</span>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-1">Carga Tributária</h3>
+                    <p class="text-textGray text-sm">Regime tributário, operações interestaduais, folha de pagamento, planejamento fiscal. 73% das empresas estão no enquadramento errado.</p>
+                </div>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="text-primary font-black text-lg">04</span>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-1">Crédito e Financiamentos</h3>
+                    <p class="text-textGray text-sm">Juros, prazos, renegociação, custo efetivo total. Financiamentos com mais de 24 meses quase sempre podem ser renegociados com taxas menores.</p>
+                </div>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-6 flex items-start gap-5">
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <span class="text-primary font-black text-lg">05</span>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-1">Fornecedores e Contratos</h3>
+                    <p class="text-textGray text-sm">Concentração, reajustes, saving, poder de negociação. Quem não renegociou nos últimos 24 meses está pagando caro demais. Simples.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== METODOLOGIA + SCORE ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center bg-primary/10 border border-primary/30 rounded-full px-5 py-2 mb-6">
+                    <span class="text-primary text-sm font-semibold tracking-wide uppercase">Metodologia</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-black leading-tight mb-6">
+                    Inteligência baseada<br><span class="text-primary">em dados. Não em achismo.</span>
+                </h2>
+                <p class="text-textGray mb-6">Cada score do seu relatório é calculado com base em benchmarks reais do mercado brasileiro, segmentados por:</p>
+                <ul class="space-y-3 mb-6">
+                    <li class="flex items-center gap-2"><span class="text-primary">●</span><span class="text-white font-bold">Faturamento da empresa</span></li>
+                    <li class="flex items-center gap-2"><span class="text-primary">●</span><span class="text-white font-bold">Número de funcionários</span></li>
+                    <li class="flex items-center gap-2"><span class="text-primary">●</span><span class="text-white font-bold">Setor de atuação</span></li>
+                    <li class="flex items-center gap-2"><span class="text-primary">●</span><span class="text-white font-bold">Região geográfica</span></li>
+                </ul>
+                <p class="text-white font-bold">Você não recebe um número genérico. Recebe um retrato da sua empresa comparada com empresas do seu tamanho.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-8 text-gray-900">
+                <p class="text-gray-500 text-xs uppercase tracking-widest text-center mb-2">Score de Eficiência</p>
+                <p class="text-primary text-7xl font-black text-center">73</p>
+                <p class="text-gray-500 text-sm text-center mb-8">de 100 pontos</p>
+                <div class="space-y-5">
+                    <div>
+                        <div class="flex justify-between mb-1"><span class="text-gray-700 text-sm font-medium">Saúde Corporativa</span><span class="text-primary text-sm font-bold">16/20</span></div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-primary h-2.5 rounded-full" style="width:80%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span class="text-gray-700 text-sm font-medium">Energia</span><span class="text-primary text-sm font-bold">12/20</span></div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-primary h-2.5 rounded-full" style="width:60%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span class="text-gray-700 text-sm font-medium">Carga Tributária</span><span class="text-primary text-sm font-bold">17/20</span></div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-primary h-2.5 rounded-full" style="width:85%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span class="text-gray-700 text-sm font-medium">Crédito</span><span class="text-primary text-sm font-bold">15/20</span></div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-primary h-2.5 rounded-full" style="width:75%"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span class="text-gray-700 text-sm font-medium">Fornecedores</span><span class="text-primary text-sm font-bold">13/20</span></div>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-primary h-2.5 rounded-full" style="width:65%"></div></div>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-xs text-center mt-6">Exemplo ilustrativo de relatório</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== OS NÚMEROS NÃO MENTEM ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <div class="inline-flex items-center bg-primary/10 border border-primary/30 rounded-full px-5 py-2 mb-6">
+                <span class="text-primary text-sm font-semibold tracking-wide uppercase">O que os dados mostram</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black">Os números <span class="text-primary">não mentem.</span></h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-8 text-center">
+                <p class="text-primary text-4xl font-black mb-2">R$ 87mil</p>
+                <p class="text-textGray text-sm">economia média anual identificada por empresa</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-8 text-center">
+                <p class="text-primary text-4xl font-black mb-2">73%</p>
+                <p class="text-textGray text-sm">descobriram que estavam no regime tributário subotimizado</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-8 text-center">
+                <p class="text-primary text-4xl font-black mb-2">68%</p>
+                <p class="text-textGray text-sm">pagavam plano de saúde acima do benchmark do setor</p>
+            </div>
+            <div class="bg-darkCard border border-white/5 rounded-2xl p-8 text-center">
+                <p class="text-primary text-4xl font-black mb-2">41%</p>
+                <p class="text-textGray text-sm">tinham financiamentos com taxas até 3x acima do mercado atual</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== QUEM ESTÁ POR TRÁS ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center bg-primary/10 border border-primary/30 rounded-full px-5 py-2 mb-6">
+                <span class="text-primary text-sm font-semibold tracking-wide uppercase">Economiza 360</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black">Quem está <span class="text-primary">por trás.</span></h2>
+        </div>
+        <div class="bg-darkCard border border-white/5 rounded-2xl p-8">
+            <p class="text-white text-base leading-relaxed mb-6">
+                A Economiza 360 já analisou mais de <span class="text-primary font-bold">4.700 empresas</span> e identificou mais de <span class="text-primary font-bold">R$ 47 milhões</span> em ineficiências financeiras no mercado brasileiro.
+            </p>
+            <p class="text-textGray mb-2">Não vendemos curso.</p>
+            <p class="text-textGray mb-2">Não vendemos mentoria.</p>
+            <p class="text-textGray mb-6">Não vendemos consultoria.</p>
+            <p class="text-white font-bold mb-6">Encontramos dinheiro que empresas estão deixando na mesa. Esse relatório é a ferramenta que mostra onde ele está.</p>
+            <p class="text-primary italic font-semibold">"Existimos para que 1 milhão de empresas se mantenham abertas, estruturadas e lucrativas."</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== CTA FINAL ==================== -->
+<section class="py-20 px-6 border-t border-white/5">
+    <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-black mb-2">
+            <em>Voce constroi, emprega e<br><span class="text-primary">move esse país.</span></em>
+        </h2>
+        <p class="text-textGray text-base md:text-lg mt-4 mb-10">
+            O mínimo que você merece é saber se a sua empresa está operando com a eficiência que o seu esforço exige.
+        </p>
+        <div class="bg-darkCard border border-white/10 rounded-2xl p-8 max-w-xl mx-auto">
+            <p class="text-white font-bold text-xl mb-2">Relatório de Eficiência Financeira</p>
+            <p class="text-textGray mb-6">3 minutos · 20 perguntas · Resultado imediato</p>
+            <button onclick="abrirModal()" class="w-full bg-primary hover:bg-primary/90 text-white py-4 rounded-xl text-lg font-black uppercase tracking-wide transition-all shadow-lg shadow-primary/20">
+                GERAR MEU RELATÓRIO DE EFICIÊNCIA
+            </button>
+            <p class="text-textGray text-sm mt-4">Investimento único: R$ 19,99</p>
+            <p class="text-textGray text-xs mt-3">Se o relatório apontar que sua empresa já opera com eficiência máxima, devolvemos o valor. Sem perguntas.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="py-8 px-6 border-t border-white/5 text-center">
+    <p class="text-textGray text-sm">© 2026 Economiza 360. Todos os direitos reservados.</p>
+</footer>
+<!-- ==================== MODAL DO QUESTIONÁRIO ==================== -->
+<div id="modal-questionario" class="modal-hidden fixed inset-0 z-[100] flex items-center justify-center">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="fecharModal()"></div>
+    <div class="relative bg-[#111] border border-white/10 rounded-2xl w-full max-w-lg mx-4 max-h-[90vh] flex flex-col">
+
+        <!-- Header -->
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <div>
+                <h2 class="text-white font-bold text-lg">Diagnóstico Financeiro</h2>
+                <p class="text-textGray text-sm mt-1">Etapa <span id="etapa-num">1</span> de 10</p>
+            </div>
+            <button onclick="fecharModal()" class="text-textGray hover:text-white text-2xl leading-none">&times;</button>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div class="w-full bg-white/5 h-1.5">
+            <div id="barra-progresso" class="bg-primary h-1.5 transition-all duration-500" style="width:10%"></div>
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="p-6 overflow-y-auto flex-1" id="conteudo-etapas">
+
+            <!-- ETAPA 0: Dados da empresa -->
+            <div class="etapa fade-in" data-etapa="0">
+                <h3 class="text-white font-bold text-lg mb-1">Vamos começar</h3>
+                <p class="text-textGray text-sm mb-6">Informações básicas sobre você e sua empresa.</p>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">Seu nome</label>
+                        <input type="text" id="campo-nome" placeholder="Ex: João Silva" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">Nome da empresa</label>
+                        <input type="text" id="campo-empresa" placeholder="Ex: Silva Comércio LTDA" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-white/30 focus:border-primary focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">Faturamento mensal</label>
+                        <select id="campo-faturamento" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+                            <option value="">Selecione...</option>
+                            <option value="20-50k">R$ 20 mil – R$ 50 mil</option>
+                            <option value="50-150k">R$ 50 mil – R$ 150 mil</option>
+                            <option value="150-500k">R$ 150 mil – R$ 500 mil</option>
+                            <option value="500k-1m">R$ 500 mil – R$ 1 milhão</option>
+                            <option value="1m-2m">R$ 1 milhão – R$ 2 milhões</option>
+                            <option value="2m+">Acima de R$ 2 milhões</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">Segmento</label>
+                        <select id="campo-segmento" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+                            <option value="">Selecione...</option>
+                            <option value="comercio">Comércio</option>
+                            <option value="servicos">Serviços</option>
+                            <option value="industria">Indústria</option>
+                            <option value="saude">Saúde</option>
+                            <option value="tecnologia">Tecnologia</option>
+                            <option value="construcao">Construção</option>
+                            <option value="educacao">Educação</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-textGray text-sm mb-1 block">Número de funcionários</label>
+                        <select id="campo-funcionarios" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:border-primary focus:outline-none">
+                            <option value="">Selecione...</option>
+                            <option value="1-10">1 a 10</option>
+                            <option value="11-30">11 a 30</option>
+                            <option value="31-60">31 a 60</option>
+                            <option value="61-100">61 a 100</option>
+                            <option value="100+">Mais de 100</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ETAPA 1: Operadora -->
+            <div class="etapa modal-hidden" data-etapa="1">
+                <h3 class="text-white font-bold text-lg mb-1">🏥 Plano de Saúde</h3>
+                <p class="text-textGray text-sm mb-6">Qual a operadora atual?</p>
+                <div class="grid grid-cols-2 gap-3" id="grupo-operadora">
+                    <button data-valor="bradesco" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Bradesco</button>
+                    <button data-valor="sulamerica" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">SulAmérica</button>
+                    <button data-valor="amil" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Amil</button>
+                    <button data-valor="porto" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Porto Seguro</button>
+                    <button data-valor="unimed" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Unimed</button>
+                    <button data-valor="hapvida" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Hapvida/GNDI</button>
+                    <button data-valor="outra" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Outra</button>
+                    <button data-valor="nao_tem" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não tenho</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 2: Vidas -->
+            <div class="etapa modal-hidden" data-etapa="2">
+                <h3 class="text-white font-bold text-lg mb-1">🏥 Plano de Saúde</h3>
+                <p class="text-textGray text-sm mb-6">Quantas vidas no plano?</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button data-valor="ate10" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até 10</button>
+                    <button data-valor="11-30" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">11 a 30</button>
+                    <button data-valor="31-60" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">31 a 60</button>
+                    <button data-valor="61+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Mais de 61</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 3: Tempo plano -->
+            <div class="etapa modal-hidden" data-etapa="3">
+                <h3 class="text-white font-bold text-lg mb-1">🏥 Plano de Saúde</h3>
+                <p class="text-textGray text-sm mb-6">Há quanto tempo está com esse plano?</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button data-valor="menos1" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Menos de 1 ano</button>
+                    <button data-valor="1-2" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">1 a 2 anos</button>
+                    <button data-valor="3-4" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">3 a 4 anos</button>
+                    <button data-valor="5+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">5 anos ou mais</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 4: Custo plano -->
+            <div class="etapa modal-hidden" data-etapa="4">
+                <h3 class="text-white font-bold text-lg mb-1">🏥 Plano de Saúde</h3>
+                <p class="text-textGray text-sm mb-6">Quanto paga por mês no plano?</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button data-valor="ate2k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 2 mil</button>
+                    <button data-valor="2-5k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 2 mil – R$ 5 mil</button>
+                    <button data-valor="5-10k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 5 mil – R$ 10 mil</button>
+                    <button data-valor="10-20k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 10 mil – R$ 20 mil</button>
+                    <button data-valor="20k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 20 mil</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 5: Energia valor -->
+            <div class="etapa modal-hidden" data-etapa="5">
+                <h3 class="text-white font-bold text-lg mb-1">⚡ Energia Elétrica</h3>
+                <p class="text-textGray text-sm mb-6">Quanto paga de energia por mês?</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button data-valor="ate1k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 1 mil</button>
+                    <button data-valor="1-3k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 1 mil – R$ 3 mil</button>
+                    <button data-valor="3-6k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 3 mil – R$ 6 mil</button>
+                    <button data-valor="6-10k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 6 mil – R$ 10 mil</button>
+                    <button data-valor="10k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 10 mil</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 6: Energia tipo -->
+            <div class="etapa modal-hidden" data-etapa="6">
+                <h3 class="text-white font-bold text-lg mb-1">⚡ Energia Elétrica</h3>
+                <p class="text-textGray text-sm mb-6">Tipo de conexão elétrica?</p>
+                <div class="grid grid-cols-1 gap-3">
+                    <button data-valor="baixa" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Baixa tensão (comercial/residencial)</button>
+                    <button data-valor="media" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Média tensão (indústria)</button>
+                    <button data-valor="alta" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Alta tensão</button>
+                    <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 7: Regime tributário -->
+            <div class="etapa modal-hidden" data-etapa="7">
+                <h3 class="text-white font-bold text-lg mb-1">📋 Tributário</h3>
+                <p class="text-textGray text-sm mb-6">Regime tributário da empresa?</p>
+                <div class="grid grid-cols-1 gap-3">
+                    <button data-valor="simples" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Simples Nacional</button>
+                    <button data-valor="presumido" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Lucro Presumido</button>
+                    <button data-valor="real" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Lucro Real</button>
+                    <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 8: Revisão tributária -->
+            <div class="etapa modal-hidden" data-etapa="8">
+                <h3 class="text-white font-bold text-lg mb-1">📋 Tributário</h3>
+                <p class="text-textGray text-sm mb-6">Já fez revisão tributária nos últimos 2 anos?</p>
+                <div class="grid grid-cols-1 gap-3">
+                    <button data-valor="sim" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Sim, já fiz</button>
+                    <button data-valor="nao" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não foi feita nenhuma revisão</button>
+                    <button data-valor="nao_sei" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Não sei</button>
+                </div>
+            </div>
+
+            <!-- ETAPA 9: Telecom -->
+            <div class="etapa modal-hidden" data-etapa="9">
+                <h3 class="text-white font-bold text-lg mb-1">🏭 Telecom e Fornecedores</h3>
+                <p class="text-textGray text-sm mb-6">Quanto gasta por mês com telefonia e internet?</p>
+                <div class="grid grid-cols-2 gap-3">
+                    <button data-valor="ate500" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Até R$ 500</button>
+                    <button data-valor="500-1k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 500 – R$ 1 mil</button>
+                    <button data-valor="1-3k" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">R$ 1 mil – R$ 3 mil</button>
+                    <button data-valor="3k+" class="btn-opcao border border-white/10 rounded-xl px-4 py-3 text-white text-sm hover:border-primary transition-all">Acima de R$ 3 mil</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Botões Navegação -->
+        <div class="p-6 border-t border-white/10 flex justify-between">
+            <button id="btn-voltar" class="modal-hidden px-6 py-3 border border-white/10 rounded-xl text-white hover:bg-white/5 transition-all">← Voltar</button>
+            <button id="btn-avancar" class="ml-auto px-8 py-3 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl transition-all">Próximo →</button>
+        </div>
+
+    </div>
+</div>
+<!-- ==================== JAVASCRIPT ==================== -->
+<script>
+    let etapaAtual = 0;
+    const totalEtapas = 10;
+    const respostas = {};
+
+    function abrirModal() {
+        document.getElementById('modal-questionario').classList.remove('modal-hidden');
+        document.body.style.overflow = 'hidden';
+        mostrarEtapa(0);
+    }
+
+    function fecharModal() {
+        document.getElementById('modal-questionario').classList.add('modal-hidden');
+        document.body.style.overflow = '';
+    }
+
+    function mostrarEtapa(num) {
+        etapaAtual = num;
+        var etapas = document.querySelectorAll('.etapa');
+        for (var i = 0; i < etapas.length; i++) {
+            etapas[i].classList.add('modal-hidden');
+        }
+        var atual = document.querySelector('[data-etapa="' + num + '"]');
+        if (atual) {
+            atual.classList.remove('modal-hidden');
+            atual.classList.add('fade-in');
+        }
+        document.getElementById('etapa-num').textContent = num + 1;
+        document.getElementById('barra-progresso').style.width = ((num + 1) / totalEtapas * 100) + '%';
+
+        if (num === 0) {
+            document.getElementById('btn-voltar').classList.add('modal-hidden');
+        } else {
+            document.getElementById('btn-voltar').classList.remove('modal-hidden');
         }
 
-        function fecharModal() {
-            document.getElementById('modal-questionario').classList.add('hidden');
-            document.body.style.overflow = '';
+        if (num === totalEtapas - 1) {
+            document.getElementById('btn-avancar').textContent = 'Gerar Relatório';
+        } else {
+            document.getElementById('btn-avancar').textContent = 'Próximo \u2192';
         }
+    }
 
-        function mostrarEtapa(num) {
-            etapaAtual = num;
-            document.querySelectorAll('.etapa').forEach(el => el.classList.add('hidden'));
-            const etapa = document.querySelector('[data-etapa="' + num + '"]');
-            if (etapa) {
-                etapa.classList.remove('hidden');
-                etapa.classList.add('fade-in');
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('btn-opcao')) {
+            var botoes = e.target.parentElement.querySelectorAll('.btn-opcao');
+            for (var i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove('selecionado');
             }
-            document.getElementById('etapa-num').textContent = num + 1;
-            document.getElementById('barra-progresso').style.width = ((num + 1) / totalEtapas * 100) + '%';
-
-            const btnVoltar = document.getElementById('btn-voltar');
-            const btnAvancar = document.getElementById('btn-avancar');
-
-            if (num === 0) {
-                btnVoltar.classList.add('hidden');
-            } else {
-                btnVoltar.classList.remove('hidden');
-            }
-
-            if (num === totalEtapas - 1) {
-                btnAvancar.textContent = 'Gerar Relatório 🚀';
-            } else {
-                btnAvancar.textContent = 'Próximo →';
-            }
+            e.target.classList.add('selecionado');
         }
+    });
 
-        // Seleção de botões de opção
-        document.addEventListener('click', function(e) {
-            if (e.target.classList.contains('btn-opcao')) {
-                const grupo = e.target.parentElement;
-                grupo.querySelectorAll('.btn-opcao').forEach(btn => btn.classList.remove('selecionado'));
-                e.target.classList.add('selecionado');
-            }
-        });
+    document.getElementById('btn-voltar').addEventListener('click', function() {
+        if (etapaAtual > 0) {
+            mostrarEtapa(etapaAtual - 1);
+        }
+    });
 
-        // Botão Voltar
-        document.getElementById('btn-voltar').addEventListener('click', function() {
-            if (etapaAtual > 0) {
-                mostrarEtapa(etapaAtual - 1);
-            }
-        });
+    document.getElementById('btn-avancar').addEventListener('click', function() {
+        if (!salvarEtapa()) return;
+        if (etapaAtual < totalEtapas - 1) {
+            mostrarEtapa(etapaAtual + 1);
+        } else {
+            gerarRelatorio();
+        }
+    });
 
-        // Botão Avançar
-        document.getElementById('btn-avancar').addEventListener('click', function() {
-            // Salvar resposta da etapa atual
-            if (!salvarEtapa()) return;
-
-            if (etapaAtual < totalEtapas - 1) {
-                mostrarEtapa(etapaAtual + 1);
-            } else {
-                gerarRelatorio();
-            }
-        });
-
-        function salvarEtapa() {
-            if (etapaAtual === 0) {
-                const nome = document.getElementById('campo-nome').value.trim();
-                const empresa = document.getElementById('campo-empresa').value.trim();
-                const fat = document.getElementById('campo-faturamento').value;
-                const seg = document.getElementById('campo-segmento').value;
-                const func = document.getElementById('campo-funcionarios').value;
-
-                if (!nome || !empresa || !fat || !seg || !func) {
-                    alert('Preencha todos os campos para continuar.');
-                    return false;
-                }
-                respostas.nome = nome;
-                respostas.empresa = empresa;
-                respostas.faturamento = fat;
-                respostas.segmento = seg;
-                respostas.funcionarios = func;
-                return true;
-            }
-
-            // Para etapas com botões de opção
-            const etapaEl = document.querySelector('[data-etapa="' + etapaAtual + '"]');
-            const selecionado = etapaEl.querySelector('.btn-opcao.selecionado');
-            if (!selecionado) {
-                alert('Selecione uma opção para continuar.');
+    function salvarEtapa() {
+        if (etapaAtual === 0) {
+            var nome = document.getElementById('campo-nome').value.trim();
+            var empresa = document.getElementById('campo-empresa').value.trim();
+            var fat = document.getElementById('campo-faturamento').value;
+            var seg = document.getElementById('campo-segmento').value;
+            var func = document.getElementById('campo-funcionarios').value;
+            if (!nome || !empresa || !fat || !seg || !func) {
+                alert('Preencha todos os campos para continuar.');
                 return false;
             }
-
-            const campos = {
-                1: 'operadora',
-                2: 'vidas',
-                3: 'tempo_plano',
-                4: 'custo_plano',
-                5: 'energia_valor',
-                6: 'energia_tipo',
-                7: 'regime',
-                8: 'revisao_tributaria',
-                9: 'telecom'
-            };
-
-            respostas[campos[etapaAtual]] = selecionado.getAttribute('data-valor');
+            respostas.nome = nome;
+            respostas.empresa = empresa;
+            respostas.faturamento = fat;
+            respostas.segmento = seg;
+            respostas.funcionarios = func;
             return true;
         }
+        var etapaEl = document.querySelector('[data-etapa="' + etapaAtual + '"]');
+        var selecionado = etapaEl.querySelector('.btn-opcao.selecionado');
+        if (!selecionado) {
+            alert('Selecione uma opção para continuar.');
+            return false;
+        }
+        var campos = {1:'operadora',2:'vidas',3:'tempo_plano',4:'custo_plano',5:'energia_valor',6:'energia_tipo',7:'regime',8:'revisao_tributaria',9:'telecom'};
+        respostas[campos[etapaAtual]] = selecionado.getAttribute('data-valor');
+        return true;
+    }
 
-        function gerarRelatorio() {
-            fecharModal();
+    function gerarRelatorio() {
+        fecharModal();
+        var eco = calcularEconomia();
+        var div = document.createElement('div');
+        div.id = 'relatorio-resultado';
+        div.className = 'fixed inset-0 z-[200] bg-dark overflow-y-auto';
+        div.innerHTML = montarRelatorio(eco);
+        document.body.appendChild(div);
+    }
 
-            // Calcular economias estimadas
-            const economia = calcularEconomia();
+    function calcularEconomia() {
+        var saude = 0, energia = 0, tributos = 0, telecom = 0;
 
-            // Montar relatório na tela
-            const main = document.querySelector('main') || document.body;
-
-            const relatorio = document.createElement('div');
-            relatorio.id = 'relatorio-resultado';
-            relatorio.className = 'fixed inset-0 z-[200] bg-dark overflow-y-auto';
-            relatorio.innerHTML = montarHTMLRelatorio(economia);
-            document.body.appendChild(relatorio);
+        var custoMap = {'ate2k':2000,'2-5k':5000,'5-10k':10000,'10-20k':20000,'20k+':35000};
+        var custoBase = custoMap[respostas.custo_plano] || 5000;
+        if (respostas.tempo_plano === '5+' || respostas.tempo_plano === '3-4') {
+            saude = Math.round(custoBase * 0.20);
+        } else {
+            saude = Math.round(custoBase * 0.12);
         }
 
-        function calcularEconomia() {
-            let saude = 0, energia = 0, tributos = 0, telecom = 0;
-
-            // Economia Saúde
-            const custoMap = { 'ate2k': 2000, '2-5k': 5000, '5-10k': 10000, '10-20k': 20000, '20k+': 35000 };
-            const custoBase = custoMap[respostas.custo_plano] || 5000;
-            if (respostas.tempo_plano === '5+' || respostas.tempo_plano === '3-4') {
-                saude = Math.round(custoBase * 0.20);
-            } else {
-                saude = Math.round(custoBase * 0.12);
-            }
-
-            // Economia Energia
-            const energiaMap = { 'ate1k': 1000, '1-3k': 3000, '3-6k': 6000, '6-10k': 10000, '10k+': 18000 };
-            const energiaBase = energiaMap[respostas.energia_valor] || 3000;
-            if (respostas.energia_tipo === 'media' || respostas.energia_tipo === 'alta') {
-                energia = Math.round(energiaBase * 0.25);
-            } else {
-                energia = Math.round(energiaBase * 0.15);
-            }
-
-            // Economia Tributos
-            const fatMap = { '20-50k': 35000, '50-150k': 100000, '150-500k': 325000, '500k-1m': 750000, '1m-2m': 1500000, '2m+': 3000000 };
-            const fatBase = fatMap[respostas.faturamento] || 100000;
-            if (respostas.revisao_tributaria === 'nao' || respostas.revisao_tributaria === 'nao_sei') {
-                tributos = Math.round(fatBase * 0.03);
-            } else {
-                tributos = Math.round(fatBase * 0.01);
-            }
-
-            // Economia Telecom
-            const telMap = { 'ate500': 500, '500-1k': 1000, '1-3k': 3000, '3k+': 5000 };
-            const telBase = telMap[respostas.telecom] || 1000;
-            telecom = Math.round(telBase * 0.20);
-
-            const total = saude + energia + tributos + telecom;
-
-            return { saude, energia, tributos, telecom, total };
+        var energiaMap = {'ate1k':1000,'1-3k':3000,'3-6k':6000,'6-10k':10000,'10k+':18000};
+        var energiaBase = energiaMap[respostas.energia_valor] || 3000;
+        if (respostas.energia_tipo === 'media' || respostas.energia_tipo === 'alta') {
+            energia = Math.round(energiaBase * 0.25);
+        } else {
+            energia = Math.round(energiaBase * 0.15);
         }
 
-        function montarHTMLRelatorio(eco) {
-            const totalAnual = eco.total * 12;
-            return '<div class="max-w-3xl mx-auto px-6 py-12">' +
-                '<div class="text-center mb-10">' +
-                    '<div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-1.5 mb-4">' +
-                        '<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>' +
-                        '<span class="text-green-400 text-sm font-medium">Relatório gerado com sucesso</span>' +
-                    '</div>' +
-                    '<h1 class="text-3xl md:text-4xl font-black mb-2">Relatório de Eficiência</h1>' +
-                    '<p class="text-textGray">' + respostas.empresa + ' — ' + respostas.nome + '</p>' +
-                '</div>' +
-
-                '<div class="bg-primary/10 border border-primary/30 rounded-2xl p-8 text-center mb-8">' +
-                    '<p class="text-textGray text-sm mb-1">Economia mensal estimada</p>' +
-                    '<p class="text-4xl md:text-5xl font-black text-primary">R$ ' + eco.total.toLocaleString('pt-BR') + '</p>' +
-                    '<p class="text-textGray text-sm mt-2">Potencial anual: <strong class="text-white">R$ ' + totalAnual.toLocaleString('pt-BR') + '</strong></p>' +
-                '</div>' +
-
-                '<div class="grid grid-cols-2 gap-4 mb-8">' +
-                    '<div class="bg-darkCard border border-white/5 rounded-xl p-5">' +
-                        '<span class="text-2xl block mb-2">🏥</span>' +
-                        '<p class="text-textGray text-xs">Plano de Saúde</p>' +
-                        '<p class="text-white font-bold text-lg">R$ ' + eco.saude.toLocaleString('pt-BR') + '<span class="text-textGray text-xs font-normal">/mês</span></p>' +
-                    '</div>' +
-                    '<div class="bg-darkCard border border-white/5 rounded-xl p-5">' +
-                        '<span class="text-2xl block mb-2">⚡</span>' +
-                        '<p class="text-textGray text-xs">Energia</p>' +
-                        '<p class="text-white font-bold text-lg">R$ ' + eco.energia.toLocaleString('pt-BR') + '<span class="text-textGray text-xs font-normal">/mês</span></p>' +
-                    '</div>' +
-                    '<div class="bg-darkCard border border-white/5 rounded-xl p-5">' +
-                        '<span class="text-2xl block mb-2">📋</span>' +
-                        '<p class="text-textGray text-xs">Tributário</p>' +
-                        '<p class="text-white font-bold text-lg">R$ ' + eco.tributos.toLocaleString('pt-BR') + '<span class="text-textGray text-xs font-normal">/mês</span></p>' +
-                    '</div>' +
-                    '<div class="bg-darkCard border border-white/5 rounded-xl p-5">' +
-                        '<span class="text-2xl block mb-2">🏭</span>' +
-                        '<p class="text-textGray text-xs">Telecom</p>' +
-                        '<p class="text-white font-bold text-lg">R$ ' + eco.telecom.toLocaleString('pt-BR') + '<span class="text-textGray text-xs font-normal">/mês</span></p>' +
-                    '</div>' +
-                '</div>' +
-
-                '<div class="bg-darkCard border border-white/5 rounded-2xl p-6 mb-8">' +
-                    '<h3 class="text-white font-bold mb-4">📌 Recomendações</h3>' +
-                    '<ul class="space-y-3 text-sm">' +
-                        (eco.saude > 0 ? '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar plano de saúde — economia de até <strong class="text-white">R$ ' + eco.saude.toLocaleString('pt-BR') + '/mês</strong></span></li>' : '') +
-                        (eco.energia > 0 ? '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Migrar para mercado livre de energia — economia de até <strong class="text-white">R$ ' + eco.energia.toLocaleString('pt-BR') + '/mês</strong></span></li>' : '') +
-                        (eco.tributos > 0 ? '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Revisão tributária completa — economia de até <strong class="text-white">R$ ' + eco.tributos.toLocaleString('pt-BR') + '/mês</strong></span></li>' : '') +
-                        (eco.telecom > 0 ? '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar contratos de telecom — economia de até <strong class="text-white">R$ ' + eco.telecom.toLocaleString('pt-BR') + '/mês</strong></span></li>' : '') +
-                    '</ul>' +
-                '</div>' +
-
-                '<div class="text-center space-y-4">' +
-                    '<a href="https://wa.me/5511999999999?text=Olá! Fiz o diagnóstico e quero saber mais sobre a economia de R$ ' + eco.total.toLocaleString('pt-BR') + '/mês para a empresa ' + encodeURIComponent(respostas.empresa) + '" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full text-lg font-bold transition-all">' +
-                        'Falar com Consultor no WhatsApp 💬' +
-                    '</a>' +
-                    '<p class="text-textGray text-sm">Ou</p>' +
-                    '<button onclick="document.getElementById(\'relatorio-resultado\').remove()" class="text-primary hover:underline text-sm">← Voltar ao início</button>' +
-                '</div>' +
-            '</div>';
+        var fatMap = {'20-50k':35000,'50-150k':100000,'150-500k':325000,'500k-1m':750000,'1m-2m':1500000,'2m+':3000000};
+        var fatBase = fatMap[respostas.faturamento] || 100000;
+        if (respostas.revisao_tributaria === 'nao' || respostas.revisao_tributaria === 'nao_sei') {
+            tributos = Math.round(fatBase * 0.03);
+        } else {
+            tributos = Math.round(fatBase * 0.01);
         }
-    </script>
+
+        var telMap = {'ate500':500,'500-1k':1000,'1-3k':3000,'3k+':5000};
+        var telBase = telMap[respostas.telecom] || 1000;
+        telecom = Math.round(telBase * 0.20);
+
+        return {saude:saude, energia:energia, tributos:tributos, telecom:telecom, total:saude+energia+tributos+telecom};
+    }
+
+    function fmt(n) {
+        return n.toLocaleString('pt-BR');
+    }
+
+    function montarRelatorio(eco) {
+        var anual = eco.total * 12;
+        var html = '';
+        html += '<div class="max-w-3xl mx-auto px-6 py-12">';
+
+        html += '<div class="text-center mb-10">';
+        html += '<div class="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-1.5 mb-4">';
+        html += '<span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>';
+        html += '<span class="text-green-400 text-sm font-medium">Relatório gerado com sucesso</span>';
+        html += '</div>';
+        html += '<h1 class="text-3xl md:text-4xl font-black mb-2">Relatório de Eficiência Financeira</h1>';
+        html += '<p class="text-textGray">' + respostas.empresa + ' — ' + respostas.nome + '</p>';
+        html += '</div>';
+
+        html += '<div class="bg-primary/10 border border-primary/30 rounded-2xl p-8 text-center mb-8">';
+        html += '<p class="text-textGray text-sm mb-1">Economia mensal estimada</p>';
+        html += '<p class="text-5xl font-black text-primary">R$ ' + fmt(eco.total) + '</p>';
+        html += '<p class="text-textGray text-sm mt-2">Potencial anual: <strong class="text-white">R$ ' + fmt(anual) + '</strong></p>';
+        html += '</div>';
+
+        html += '<div class="grid grid-cols-2 gap-4 mb-8">';
+        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">🏥</span><p class="text-textGray text-xs">Saúde Corporativa</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.saude) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">⚡</span><p class="text-textGray text-xs">Energia</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.energia) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">📋</span><p class="text-textGray text-xs">Tributário</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.tributos) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '<div class="bg-darkCard border border-white/5 rounded-xl p-5"><span class="text-2xl block mb-2">🏭</span><p class="text-textGray text-xs">Telecom</p><p class="text-white font-bold text-lg">R$ ' + fmt(eco.telecom) + '<span class="text-textGray text-xs font-normal">/mês</span></p></div>';
+        html += '</div>';
+
+        html += '<div class="bg-darkCard border border-white/5 rounded-2xl p-6 mb-8">';
+        html += '<h3 class="text-white font-bold mb-4">Recomendações</h3>';
+        html += '<ul class="space-y-3 text-sm">';
+        if (eco.saude > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar plano de saúde — economia de até <strong class="text-white">R$ ' + fmt(eco.saude) + '/mês</strong></span></li>';
+        if (eco.energia > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Migrar para mercado livre de energia — economia de até <strong class="text-white">R$ ' + fmt(eco.energia) + '/mês</strong></span></li>';
+        if (eco.tributos > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Revisão tributária completa — economia de até <strong class="text-white">R$ ' + fmt(eco.tributos) + '/mês</strong></span></li>';
+        if (eco.telecom > 0) html += '<li class="flex gap-2"><span class="text-primary">●</span><span class="text-textGray">Renegociar contratos de telecom — economia de até <strong class="text-white">R$ ' + fmt(eco.telecom) + '/mês</strong></span></li>';
+        html += '</ul>';
+        html += '</div>';
+
+        html += '<div class="text-center space-y-4">';
+        html += '<a href="https://wa.me/5511999999999?text=Olá! Fiz o diagnóstico e quero saber mais sobre a economia de R$ ' + fmt(eco.total) + '/mês para a empresa ' + encodeURIComponent(respostas.empresa) + '" target="_blank" class="inline-block bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl text-lg font-bold transition-all">Falar com Consultor no WhatsApp</a>';
+        html += '<p class="text-textGray text-sm">ou</p>';
+        html += '<button onclick="document.getElementById(\'relatorio-resultado\').remove()" class="text-primary hover:underline text-sm">Voltar ao início</button>';
+        html += '</div>';
+
+        html += '</div>';
+        return html;
+    }
+</script>
 
 </body>
 </html>
